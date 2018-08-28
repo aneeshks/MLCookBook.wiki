@@ -40,9 +40,6 @@ https://ml-cheatsheet.readthedocs.io/en/latest/_images/linear_regression_line_in
 
 Given our simple linear equation y=mx+b, we can calculate MSE as:
 
-MSE=1/N∑i=1n(yi−(mxi+b))2
-
-
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>M</mi>
   <mi>S</mi>
@@ -83,18 +80,22 @@ MSE=1/N∑i=1n(yi−(mxi+b))2
     <mn>2</mn>
   </msup>
 </math>
- N  is the total number of observations (data points)
- N∑ni=1 is the mean
+
+
+N is the total number of observations (data points)
+1/N∑ni=1 is the mean
 yi is the actual value of an observation and mxi+b is our prediction
 
 
 Mean Absolute Error, or L1 loss.
+
 def L1(yHat, y):
-    return np.sum(np.absolute(yHat - y))
+     return np.sum(np.absolute(yHat - y))
 
 Mean Squared Error, or L2 loss.
+
 def MSE(yHat, y):
-    return np.sum((yHat - y)**2) / y.size
+     return np.sum((yHat - y)**2) / y.size
 
 def cost_function(radio, sales, weight, bias):
     companies = len(radio)
