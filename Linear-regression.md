@@ -1,5 +1,4 @@
-##### All this sources are copied from (Thanks to those amazing guys)
-1) https://ml-cheatsheet.readthedocs.io/en/latest/linear_regression.html
+##### Most of the sources are copied from internet (Thanks to those amazing guys). Please see references.
 
 
 ### Introduction
@@ -385,3 +384,9 @@ Sales=.46Radio+.025
 ### Simplifying with matrices
 ### Bias term
 ### Model evaluation
+### Reference: 
+##### https://ml-cheatsheet.readthedocs.io/en/latest/linear_regression.html
+
+
+
+
