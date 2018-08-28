@@ -42,6 +42,7 @@ https://ml-cheatsheet.readthedocs.io/en/latest/_images/linear_regression_line_in
 
 Given our simple linear equation y=mx+b, we can calculate MSE as:
 
+
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>M</mi>
   <mi>S</mi>
@@ -84,6 +85,7 @@ Given our simple linear equation y=mx+b, we can calculate MSE as:
 </math>
 
 
+
 N is the total number of observations (data points)
 1/N∑ni=1 is the mean
 yi is the actual value of an observation and mxi+b is our prediction
@@ -124,6 +126,7 @@ There are two parameters (coefficients) in our cost function we can control: wei
 We need the chain rule because (y−(mx+b))2 is really 2 nested functions: the inner function y−mx+b and the outer function x2.
 
 Returning to our cost function:
+
 
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>f</mi>
@@ -171,6 +174,8 @@ Returning to our cost function:
 
 
 We can calculate the gradient of this cost function as:
+
+
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mtable columnalign="right left" rowspacing="3pt" columnspacing="0em" displaystyle="true">
     <mtr>
