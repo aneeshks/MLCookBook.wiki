@@ -14,16 +14,18 @@ y=mx+b
 A more complex, multi-variable linear equation might look like this, where w represents the coefficients, or weights, our model will try to learn.
 
 f(x,y,z)=w1x+w2y+w3z
+
 The variables x,y,z represent the attributes, or distinct pieces of information, we have about each observation. For sales predictions, these attributes might include a company’s advertising spend on radio, TV, and newspapers.
 
-Sales=w1Radio+w2TV+w3News
+Sales = w1Radio + w2TV + w3News
 
 
 ### Making predictions
 
 Our prediction function outputs an estimate of sales given a company’s radio advertising spend and our current values for Weight and Bias.
 
-Sales=Weight⋅Radio+Bias
+Sales=Weight⋅Radio + Bias
+
 Weight
 the coefficient for the Radio independent variable. In machine learning we call coefficients weights.
 Radio
@@ -118,7 +120,8 @@ To minimize MSE we use Gradient Descent to calculate the gradient of our cost fu
 
 Math
 
-There are two parameters (coefficients) in our cost function we can control: weight m and bias b. Since we need to consider the impact each one has on the final prediction, we use partial derivatives. To find the partial derivatives, we use the Chain rule. We need the chain rule because (y−(mx+b))2 is really 2 nested functions: the inner function y−mx+b and the outer function x2.
+There are two parameters (coefficients) in our cost function we can control: weight m and bias b. Since we need to consider the impact each one has on the final prediction, we use partial derivatives. To find the partial derivatives, we use the Chain rule. 
+We need the chain rule because (y−(mx+b))2 is really 2 nested functions: the inner function y−mx+b and the outer function x2.
 
 Returning to our cost function:
 
@@ -354,6 +357,7 @@ Visualizing
 https://ml-cheatsheet.readthedocs.io/en/latest/_images/linear_regression_line_4.png
 
 Cost history
+
 https://ml-cheatsheet.readthedocs.io/en/latest/_images/linear_regression_training_cost.png
 
 Summary
