@@ -99,31 +99,6 @@ N is the total number of observations (data points)
 yi is the actual value of an observation and mxi+b is our prediction
 
 
-Mean Absolute Error, or L1 loss.
-
-def L1(yHat, y):
-
-     return np.sum(np.absolute(yHat - y))
-
-Mean Squared Error, or L2 loss.
-
-def MSE(yHat, y):
-
-     return np.sum((yHat - y)**2) / y.size
-
-def cost_function(radio, sales, weight, bias):
-
-    companies = len(radio)
-
-    total_error = 0.0
-
-    for i in range(companies):
-
-        total_error += (sales[i] - (weight*radio[i] + bias))**2
-
-    return total_error / companies
-
-
 ### Gradient descent
 
 To minimize MSE we use Gradient Descent to calculate the gradient of our cost function. [TODO: Slightly longer explanation].
@@ -305,55 +280,11 @@ We can calculate the gradient of this cost function as:
 Code 
 To solve for the gradient, we iterate through our data points using our new weight and bias values and take the average of the partial derivatives. The resulting gradient tells us the slope of our cost function at our current position (i.e. weight and bias) and the direction we should update to reduce our cost function (we move in the direction opposite the gradient). The size of our update is controlled by the learning rate.
 
-
-def update_weights(radio, sales, weight, bias, learning_rate):
-
-    weight_deriv = 0
-    bias_deriv = 0
-    companies = len(radio)
-
-    for i in range(companies):
-        # Calculate partial derivatives
-        # -2x(y - (mx + b))
-        weight_deriv += -2*radio[i] * (sales[i] - (weight*radio[i] + bias))
-
-        # -2(y - (mx + b))
-        bias_deriv += -2*(sales[i] - (weight*radio[i] + bias))
-
-    # We subtract because the derivatives point in direction of steepest ascent
-    weight -= (weight_deriv / companies) * learning_rate
-    bias -= (bias_deriv / companies) * learning_rate
-
-    return weight, bias
-
-
-
 ### Training
 
 Training a model is the process of iteratively improving your prediction equation by looping through the dataset multiple times, each time updating the weight and bias values in the direction indicated by the slope of the cost function (gradient). Training is complete when we reach an acceptable error threshold, or when subsequent training iterations fail to reduce our cost.
 
 Before training we need to initializing our weights (set default values), set our hyperparameters (learning rate and number of iterations), and prepare to log our progress over each iteration.
-
-
-Code
-def train(radio, sales, weight, bias, learning_rate, iters):
-
-    cost_history = []
-
-    for i in range(iters):
-        weight,bias = update_weights(radio, sales, weight, bias, learning_rate)
-
-        #Calculate cost for auditing purposes
-        cost = cost_function(features, targets, weights)
-        cost_history.append(cost)
-
-        # Log Progress
-        if i % 10 == 0:
-            print "iter: "+str(i) + " cost: "+str(cost)
-
-    return weight, bias, cost_history
-
-
 
 ### Model evaluation
 If our model is working, we should see our cost decrease after every iteration.
@@ -379,8 +310,9 @@ By learning the best values for weight (.46) and bias (.25), we now have an equa
 Sales=.46Radio+.025
 
 
-
+### Important thing to remember 
 Peter's description: Look for different annotations in Machine learning in action book.
+
 
 The way it works
 1) Take partial derivatives of MSE with respect to w(weight)
