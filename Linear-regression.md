@@ -319,6 +319,8 @@ The way it works
 2) Equate this formaule to zero and solve to get the parameters using linear algebra. 
 
 
+Matrix Proof: https://drive.google.com/open?id=12tVQdlpoz_ZQ44moW_A_AutVnNY-fDXI
+
 ### Multivariable regression
 ### Growing complexity
 ### Normalization
