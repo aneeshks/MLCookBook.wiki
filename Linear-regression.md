@@ -1,5 +1,10 @@
 ##### Most of the sources are copied from internet (Thanks to those amazing guys). Please see references.
 
+Pros: Easy to interpret results, computationally inexpensive 
+
+Cons: Poorly models nonlinear data
+Works with: Numeric values, nominal values
+
 
 ### Introduction
 
@@ -374,6 +379,12 @@ By learning the best values for weight (.46) and bias (.25), we now have an equa
 Sales=.46Radio+.025
 
 
+
+Peter's description: Look for different annotations in Machine learning in action book.
+
+The way it works
+1) Take partial derivatives of MSE with respect to w(weight)
+2) Equate this formaule to zero and solve to get the parameters using linear algebra. 
 
 
 ### Multivariable regression
